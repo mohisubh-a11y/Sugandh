@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugandh — The Indian Smell of Love</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Montserrat, and Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome / Phosphor Icons for elegant imagery -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #faf6f0;
+            color: #2c1a11;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+        /* Pinterest style masonry custom utility */
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-gap: 20px;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5efe6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4a373;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b5835a;
+        }
+        /* Soft pulse glow */
+        @keyframes gentle-glow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.05); }
+        }
+        .glow-element {
+            animation: gentle-glow 4s ease-in-out infinite;
+        }
+        /* Fade-in animation for cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        /* Scale animation for buttons */
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .scale-in {
+            animation: scaleIn 0.4s ease-out;
+        }
+        /* Pulse animation */
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .pulse-soft {
+            animation: pulse-soft 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden min-h-screen flex flex-col selection:bg-[#e6ccb2] selection:text-[#582f0e]">
+
+    <!-- Beautiful Interactive Particle Canvas for ambient scent visualizer -->
+    <canvas id="scentCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40"></canvas>
+
+    <!-- Navigation / Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#faf6f0]/80 border-b border-[#e6ccb2]/30 px-6 py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="text-3xl text-[#b5835a]"><i class="ph-duotone ph-flower"></i></span>
+                <div>
+                    <h1 class="font-serif-title text-2xl font-bold tracking-wider text-[#582f0e]">Sugandh</h1>
+                    <p class="text-[10px] tracking-widest uppercase text-[#9c6644] font-semibold -mt-1">The Smell of Indian Love</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-[#7f5539]">
+                <a href="#scent-library" class="hover:text-[#582f0e] transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#b5835a] hover:after:w-full after:transition-all">The Scent Library</a>
+                <a href="#scent-alchemist" class="hover:text-[#582f0e] transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#b5835a] hover:after:w-full after:transition-all">Scent Alchemist</a>
+                <a href="#love-diary" class="hover:text-[#582f0e] transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#b5835a] hover:after:w-full after:transition-all">Scented Diaries</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleSoundscape()" id="soundMasterBtn" class="flex items-center space-x-2 bg-gradient-to-r from-[#9c6644] to-[#7f5539] text-[#faf6f0] px-4 py-2 rounded-full text-xs font-semibold shadow-md hover:shadow-lg hover:from-[#7f5539] hover:to-[#582f0e] transition-all transform hover:-translate-y-0.5">
+                    <span id="soundIcon"><i class="ph-bold ph-speaker-high"></i></span>
+                    <span id="soundTxt">Synthesize Ambient Sound</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero / Mood Intro Section -->
+    <section class="relative min-h-[75vh] flex items-center justify-center px-6 py-12 overflow-hidden z-10">
+        <div class="absolute inset-0 z-0">
+            <!-- Decorative Background Swirls and Mood Colors -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#ddbdf6] rounded-full filter blur-[100px] opacity-20 glow-element"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#fed7aa] rounded-full filter blur-[100px] opacity-30 glow-element" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10 space-y-8">
+            <span class="font-cursive text-5xl md:text-6xl text-[#b5835a] scale-in">Ahsaas-e-Ishq...</span>
+            <h2 class="font-serif-title text-4xl md:text-6xl font-extrabold text-[#3f2314] leading-tight fade-in-card" style="animation-delay: 0.2s;">
+                Every romantic moment in India has its own <span class="underline decoration-[#d4a373] decoration-wavy underline-offset-8">fragrance</span>.
+            </h2>
+            <p class="text-[#7f5539] text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-light fade-in-card" style="animation-delay: 0.4s;">
+                Do you remember the smell of your dry garden soil meeting the first monsoon drop? Or the sacred mogra woven into her hair under a cold silver moon? Indulge in an aesthetic, sensory celebration of Indian love.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-4 fade-in-card" style="animation-delay: 0.6s;">
+                <a href="#scent-library" class="bg-[#582f0e] hover:bg-[#3f2314] text-[#faf6f0] px-8 py-3.5 rounded-full text-sm font-semibold tracking-wider shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                    Explore Scent Moodboards
+                </a>
+                <a href="#scent-alchemist" class="bg-white/80 backdrop-blur-sm border border-[#e6ccb2] hover:bg-white text-[#582f0e] px-8 py-3.5 rounded-full text-sm font-semibold tracking-wider shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1">
+                    Blend Your Romance Scent
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Scent Library (Pinterest-Style Masonry Grid) -->
+    <section id="scent-library" class="max-w-7xl mx-auto px-6 py-16 relative z-10">
+        <div class="text-center mb-12">
+            <span class="text-xs uppercase tracking-widest font-semibold text-[#b5835a]">Curated Aesthetics</span>
+            <h3 class="font-serif-title text-3xl md:text-4xl font-bold text-[#582f0e] mt-2">The 5 Pillars of Romantic Indian Aromas</h3>
+            <p class="text-[#7f5539] text-sm mt-2 max-w-lg mx-auto">Explore high-aesthetic Pinterest mood boards curated to match the fragrances that define our eternal love stories.</p>
+        </div>
+
+        <!-- Scent Board Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10">
+            <button onclick="filterScents('all')" class="scent-filter-btn active-filter px-5 py-2 text-xs font-semibold rounded-full bg-[#582f0e] text-white shadow-sm transition-all scale-in">All Scents</button>
+            <button onclick="filterScents('mitti')" class="scent-filter-btn px-5 py-2 text-xs font-semibold rounded-full bg-white text-[#7f5539] hover:bg-[#eddcd2]/50 transition-all border border-[#e6ccb2]/40 scale-in">Mitti (Petrichor)</button>
+            <button onclick="filterScents('mogra')" class="scent-filter-btn px-5 py-2 text-xs font-semibold rounded-full bg-white text-[#7f5539] hover:bg-[#eddcd2]/50 transition-all border border-[#e6ccb2]/40 scale-in">Mogra (Jasmine)</button>
+            <button onclick="filterScents('chai')" class="scent-filter-btn px-5 py-2 text-xs font-semibold rounded-full bg-white text-[#7f5539] hover:bg-[#eddcd2]/50 transition-all border border-[#e6ccb2]/40 scale-in">Kadak Chai</button>
+            <button onclick="filterScents('gulab')" class="scent-filter-btn px-5 py-2 text-xs font-semibold rounded-full bg-white text-[#7f5539] hover:bg-[#eddcd2]/50 transition-all border border-[#e6ccb2]/40 scale-in">Kesar & Gulab</button>
+            <button onclick="filterScents('chandan')" class="scent-filter-btn px-5 py-2 text-xs font-semibold rounded-full bg-white text-[#7f5539] hover:bg-[#eddcd2]/50 transition-all border border-[#e6ccb2]/40 scale-in">Chandan (Sandalwood)</button>
+        </div>
+
+        <!-- The Pinterest Masonry Grid -->
+        <div id="scentMasonry" class="masonry-grid">
+            <!-- Cards will be generated dynamically by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Interactive Scent Alchemist -->
+    <section id="scent-alchemist" class="bg-[#eddcd2]/30 py-20 px-6 relative z-10 border-t border-b border-[#e6ccb2]/30">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <!-- Left: Control sliders & custom mixer -->
+                <div class="md:col-span-7 bg-white/90 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-[#e6ccb2]/40 space-y-6 fade-in-card">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest font-semibold text-[#b5835a]">The Alchemy of Intimacy</span>
+                        <h4 class="font-serif-title text-2xl md:text-3xl font-bold text-[#582f0e] mt-1">Blend Your Scent of Love</h4>
+                        <p class="text-[#7f5539] text-xs mt-1">Adjust the balances of classic Indian notes to match your couple dynamic right now.</p>
+                    </div>
+
+                    <!-- Slider 1: Mitti ki Khushboo -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-medium text-[#7f5539]">
+                            <span class="flex items-center gap-1.5"><i class="ph-duotone ph-cloud-rain text-[#7f5539]"></i> Earthy Rain (Mitti)</span>
+                            <span id="mittiVal" class="text-[#9c6644]">40%</span>
+                        </div>
+                        <input type="range" id="sliderMitti" min="0" max="100" value="40" class="w-full h-2 rounded-lg appearance-none cursor-pointer accent-[#9c6644] bg-[#f5efe6]" oninput="updateAlchemist()">
+                    </div>
+
+                    <!-- Slider 2: Gajra Mogra -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-medium text-[#7f5539]">
+                            <span class="flex items-center gap-1.5"><i class="ph-duotone ph-flower text-[#7f5539]"></i> Night Jasmine (Mogra)</span>
+                            <span id="mograVal" class="text-[#9c6644]">50%</span>
+                        </div>
+                        <input type="range" id="sliderMogra" min="0" max="100" value="50" class="w-full h-2 rounded-lg appearance-none cursor-pointer accent-[#9c6644] bg-[#f5efe6]" oninput="updateAlchemist()">
+                    </div>
+
+                    <!-- Slider 3: Cardamom Chai -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-medium text-[#7f5539]">
+                            <span class="flex items-center gap-1.5"><i class="ph-duotone ph-coffee text-[#7f5539]"></i> Cozy Spice (Kadak Chai)</span>
+                            <span id="chaiVal" class="text-[#9c6644]">30%</span>
+                        </div>
+                        <input type="range" id="sliderChai" min="0" max="100" value="30" class="w-full h-2 rounded-lg appearance-none cursor-pointer accent-[#9c6644] bg-[#f5efe6]" oninput="updateAlchemist()">
+                    </div>
+
+                    <!-- Slider 4: Sandalwood & Rose -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-medium text-[#7f5539]">
+                            <span class="flex items-center gap-1.5"><i class="ph-duotone ph-sparkles text-[#7f5539]"></i> Royal Rose & Sandalwood</span>
+                            <span id="chandanVal" class="text-[#9c6644]">60%</span>
+                        </div>
+                        <input type="range" id="sliderChandan" min="0" max="100" value="60" class="w-full h-2 rounded-lg appearance-none cursor-pointer accent-[#9c6644] bg-[#f5efe6]" oninput="updateAlchemist()">
+                    </div>
+
+                    <div class="pt-4 border-t border-[#f5efe6] flex items-center justify-between gap-4 flex-wrap">
+                        <div class="flex space-x-2 flex-wrap">
+                            <button onclick="setAlchemistPreset('monsoon')" class="px-3 py-1.5 text-[10px] tracking-wider uppercase font-bold rounded-md bg-[#e6ccb2] text-[#582f0e] hover:bg-[#ddbdf6]/50 transition-colors">Monsoon Date</button>
+                            <button onclick="setAlchemistPreset('wedding')" class="px-3 py-1.5 text-[10px] tracking-wider uppercase font-bold rounded-md bg-[#e6ccb2] text-[#582f0e] hover:bg-[#fed7aa]/50 transition-colors">Royal Wedding</button>
+                            <button onclick="setAlchemistPreset('mist')" class="px-3 py-1.5 text-[10px] tracking-wider uppercase font-bold rounded-md bg-[#e6ccb2] text-[#582f0e] hover:bg-[#ffb5a7]/50 transition-colors">Misty Morning</button>
+                        </div>
+                        <button onclick="synthesizeAlchemistSound()" class="bg-[#582f0e] text-white hover:bg-[#3f2314] px-4 py-2 text-xs font-bold rounded-full transition-all flex items-center gap-2 pulse-soft">
+                            <i class="ph-bold ph-music-notes"></i> Listen Blend
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Generated Pinterest Card Presentation -->
+                <div class="md:col-span-5 flex flex-col justify-center">
+                    <div id="generatedCard" class="bg-gradient-to-br from-[#faf6f0] to-[#f5efe6] border border-[#e6ccb2]/60 p-6 rounded-3xl shadow-2xl space-y-6 text-center transform transition-transform duration-500 hover:scale-[1.02] relative overflow-hidden fade-in-card">
+                        
+                        <!-- Premium Inner Border -->
+                        <div class="absolute inset-2 border border-dashed border-[#b5835a]/30 rounded-2xl pointer-events-none"></div>
+
+                        <!-- Sparkly Background Glow -->
+                        <div id="cardGlowEffect" class="absolute -top-12 -left-12 w-48 h-48 bg-[#ffe5ec] rounded-full filter blur-3xl opacity-40 mix-blend-multiply transition-all duration-500"></div>
+
+                        <div class="relative z-10 space-y-4">
+                            <span class="text-[10px] uppercase tracking-widest font-bold text-[#b5835a]">Our Digital Scent Profile</span>
+                            
+                            <!-- Custom Icon Generated Dynamically -->
+                            <div class="w-20 h-20 bg-gradient-to-tr from-[#9c6644] to-[#e6ccb2] rounded-full mx-auto flex items-center justify-center text-[#faf6f0] text-3xl shadow-lg relative scale-in">
+                                <i id="generatedCardIcon" class="ph-duotone ph-heart-half"></i>
+                            </div>
+
+                            <div class="space-y-1">
+                                <h5 id="generatedCardTitle" class="font-serif-title text-2xl font-bold text-[#582f0e]">"Megh-Mogra" Symphony</h5>
+                                <p id="generatedCardSubtitle" class="font-cursive text-xl text-[#9c6644]">The scent of romantic anticipation</p>
+                            </div>
+
+                            <div class="border-t border-b border-[#e6ccb2]/40 py-4 my-2 text-left">
+                                <p id="generatedCardDesc" class="text-xs text-[#7f5539] italic leading-relaxed text-center">
+                                    "A heady kiss of petrichor meeting night-blooming jasmine, lingering softly on warm skin like cozy morning monsoon chai."
+                                </p>
+                            </div>
+
+                            <!-- Composition Breakdown -->
+                            <div class="grid grid-cols-4 gap-2 text-center text-[10px] text-[#7f5539] font-medium pt-1">
+                                <div class="bg-white/60 p-1.5 rounded-lg border border-[#e6ccb2]/20">
+                                    <div class="font-bold text-[#582f0e]" id="breakdownMitti">40%</div>
+                                    <div class="scale-90 text-[8px] uppercase tracking-wide">Mitti</div>
+                                </div>
+                                <div class="bg-white/60 p-1.5 rounded-lg border border-[#e6ccb2]/20">
+                                    <div class="font-bold text-[#582f0e]" id="breakdownMogra">50%</div>
+                                    <div class="scale-90 text-[8px] uppercase tracking-wide">Mogra</div>
+                                </div>
+                                <div class="bg-white/60 p-1.5 rounded-lg border border-[#e6ccb2]/20">
+                                    <div class="font-bold text-[#582f0e]" id="breakdownChai">30%</div>
+                                    <div class="scale-90 text-[8px] uppercase tracking-wide">Chai</div>
+                                </div>
+                                <div class="bg-white/60 p-1.5 rounded-lg border border-[#e6ccb2]/20">
+                                    <div class="font-bold text-[#582f0e]" id="breakdownChandan">60%</div>
+                                    <div class="scale-90 text-[8px] uppercase tracking-wide">Chandan</div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive share tools -->
+                            <div class="flex justify-center gap-3 pt-3 flex-wrap">
+                                <button onclick="copyScentToClipboard()" class="bg-white hover:bg-[#e6ccb2]/20 border border-[#e6ccb2] text-[#582f0e] px-4 py-2 rounded-full text-[11px] font-bold flex items-center gap-1.5 transition-all">
+                                    <i class="ph-bold ph-copy"></i> Copy Card
+                                </button>
+                                <button onclick="saveScentMemory()" class="bg-[#9c6644] hover:bg-[#7f5539] text-[#faf6f0] px-4 py-2 rounded-full text-[11px] font-bold flex items-center gap-1.5 shadow-md transition-all">
+                                    <i class="ph-bold ph-floppy-disk"></i> Pin Diary
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scented Memories Diary & Couple Wall -->
+    <section id="love-diary" class="max-w-6xl mx-auto px-6 py-20 relative z-10">
+        <div class="grid md:grid-cols-12 gap-12">
+            <!-- Left Panel: Create entry -->
+            <div class="md:col-span-5 space-y-6">
+                <div>
+                    <span class="text-xs uppercase tracking-widest font-semibold text-[#b5835a]">Shared Recollections</span>
+                    <h3 class="font-serif-title text-3xl font-bold text-[#582f0e]">The Scented Love Diary</h3>
+                    <p class="text-[#7f5539] text-sm mt-1 leading-relaxed">
+                        Every beautiful memory with your partner is tied to a scent. Pin a moment here, forever pairing it with an Indian romance aroma note.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-[#e6ccb2]/40 space-y-4 fade-in-card">
+                    <textarea id="diaryEntry" placeholder="Write a beautiful memory tied to a scent..." class="w-full h-24 p-3 border border-[#e6ccb2]/40 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b5835a]/50 text-sm text-[#582f0e] placeholder-[#9c6644]/50"></textarea>
+                    
+                    <select id="scentSelect" class="w-full p-2.5 border border-[#e6ccb2]/40 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b5835a]/50 text-sm text-[#582f0e]">
+                        <option value="">Choose a scent...</option>
+                        <option value="mitti">Mitti (Petrichor)</option>
+                        <option value="mogra">Mogra (Jasmine)</option>
+                        <option value="chai">Kadak Chai</option>
+                        <option value="gulab">Kesar & Gulab</option>
+                        <option value="chandan">Chandan (Sandalwood)</option>
+                    </select>
+
+                    <button onclick="saveDiaryEntry()" class="w-full bg-[#582f0e] hover:bg-[#3f2314] text-white py-3 rounded-lg font-semibold transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-heart"></i> Save Memory
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Diary Entries Wall -->
+            <div class="md:col-span-7">
+                <div id="diaryWall" class="space-y-4 max-h-[600px] overflow-y-auto pr-4">
+                    <!-- Diary entries will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#3f2314] text-[#faf6f0] py-12 px-6 mt-16 relative z-10">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="font-cursive text-2xl mb-2">Sugandh</p>
+            <p class="text-sm text-[#ddbdf6] mb-4">Celebrating the fragrant stories of Indian love</p>
+            <p class="text-[10px] text-[#9c6644] uppercase tracking-wide">Made with ❤️ and passion</p>
+        </div>
+    </footer>
+
+    <!-- Audio Context and Web Audio API Setup -->
+    <script>
+        // Web Audio API for synthesizing sounds
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        let soundEnabled = false;
+        let currentOscillators = [];
+
+        // Sound synthesis function
+        function playSound(frequency, duration, type = 'sine', volume = 0.3) {
+            if (!soundEnabled) return;
+            
+            try {
+                const now = audioContext.currentTime;
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(frequency, now);
+                gain.gain.setValueAtTime(volume, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+                
+                osc.start(now);
+                osc.stop(now + duration);
+                
+                currentOscillators.push(osc);
+            } catch (e) {
+                console.log('Audio context error:', e);
+            }
+        }
+
+        // Toggle soundscape
+        function toggleSoundscape() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundMasterBtn');
+            const icon = document.getElementById('soundIcon');
+            const txt = document.getElementById('soundTxt');
+            
+            if (soundEnabled) {
+                btn.classList.add('pulse-soft');
+                icon.innerHTML = '<i class="ph-bold ph-speaker-high"></i>';
+                txt.textContent = 'Sound: ON ✓';
+                playSound(440, 0.3, 'sine', 0.2);
+            } else {
+                btn.classList.remove('pulse-soft');
+                icon.innerHTML = '<i class="ph-bold ph-speaker-none"></i>';
+                txt.textContent = 'Sound: OFF';
+            }
+        }
+
+        // Scent data
+        const scents = [
+            {
+                id: 1,
+                name: "Monsoon Whispers",
+                subtitle: "First rain on dry earth",
+                category: "mitti",
+                image: "🌧️",
+                description: "The divine moment when summer heat surrenders to the first drops",
+                color: "from-[#b8a8d1] to-[#8b7d99]"
+            },
+            {
+                id: 2,
+                name: "Mogra Magic",
+                subtitle: "Night-blooming jasmine",
+                category: "mogra",
+                image: "🌸",
+                description: "Delicate white flowers woven into midnight promises",
+                color: "from-[#ffd89b] to-[#f9a875]"
+            },
+            {
+                id: 3,
+                name: "Chai Chronicles",
+                subtitle: "Spiced evening brew",
+                category: "chai",
+                image: "☕",
+                description: "Warming cardamom and ginger in shared cups",
+                color: "from-[#d4a574] to-[#9a6d4f]"
+            },
+            {
+                id: 4,
+                name: "Rose Gardens",
+                subtitle: "Kesar & saffron dreams",
+                category: "gulab",
+                image: "🌹",
+                description: "Royal fragrance of deep red petals and golden threads",
+                color: "from-[#e8b4d1] to-[#c97db3]"
+            },
+            {
+                id: 5,
+                name: "Sandalwood Serenity",
+                subtitle: "Sacred temple wood",
+                category: "chandan",
+                image: "🧖",
+                description: "Ancient, spiritual, grounding as an embrace",
+                color: "from-[#daa976] to-[#b8905f]"
+            },
+            {
+                id: 6,
+                name: "Evening Petrichor",
+                subtitle: "Dust to magic",
+                category: "mitti",
+                image: "🌍",
+                description: "When earth awakens to water's touch",
+                color: "from-[#8b7355] to-[#6b5344]"
+            }
+        ];
+
+        // Initialize scent masonry grid
+        function initMasonryGrid() {
+            const grid = document.getElementById('scentMasonry');
+            grid.innerHTML = '';
+            
+            scents.forEach((scent, index) => {
+                const card = document.createElement('div');
+                card.className = `bg-gradient-to-br ${scent.color} rounded-2xl p-6 shadow-lg hover:shadow-2xl cursor-pointer transition-all transform hover:scale-105 fade-in-card border border-white/20 text-white`;
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <div class="text-5xl mb-4 text-center">${scent.image}</div>
+                    <h5 class="font-serif-title text-xl font-bold mb-1">${scent.name}</h5>
+                    <p class="text-sm opacity-90 mb-3 font-cursive">${scent.subtitle}</p>
+                    <p class="text-xs opacity-80 leading-relaxed mb-4">${scent.description}</p>
+                    <button onclick="playScentSound('${scent.category}')" class="w-full bg-white/20 hover:bg-white/30 text-white py-2 rounded-lg text-xs font-semibold transition-all">
+                        <i class="ph-bold ph-speaker-high"></i> Play Scent Tone
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Play scent-specific sounds
+        function playScentSound(category) {
+            const frequencies = {
+                'mitti': 256,
+                'mogra': 432,
+                'chai': 396,
+                'gulab': 528,
+                'chandan': 174
+            };
+            
+            if (frequencies[category]) {
+                playSound(frequencies[category], 1.5, 'sine', 0.3);
+            }
+        }
+
+        // Filter scents
+        function filterScents(category) {
+            const buttons = document.querySelectorAll('.scent-filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active-filter', 'bg-[#582f0e]', 'text-white'));
+            event.target.classList.add('active-filter', 'bg-[#582f0e]', 'text-white');
+            
+            const grid = document.getElementById('scentMasonry');
+            const cards = grid.querySelectorAll('div');
+            
+            cards.forEach((card, index) => {
+                if (category === 'all' || card.querySelector('button').onclick.toString().includes(category)) {
+                    card.style.display = 'block';
+                    card.classList.add('fade-in-card');
+                    card.style.animationDelay = `${index * 0.05}s`;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Update alchemist sliders
+        function updateAlchemist() {
+            const mitti = document.getElementById('sliderMitti').value;
+            const mogra = document.getElementById('sliderMogra').value;
+            const chai = document.getElementById('sliderChai').value;
+            const chandan = document.getElementById('sliderChandan').value;
+            
+            document.getElementById('mittiVal').textContent = mitti + '%';
+            document.getElementById('mograVal').textContent = mogra + '%';
+            document.getElementById('chaiVal').textContent = chai + '%';
+            document.getElementById('chandanVal').textContent = chandan + '%';
+            
+            document.getElementById('breakdownMitti').textContent = mitti + '%';
+            document.getElementById('breakdownMogra').textContent = mogra + '%';
+            document.getElementById('breakdownChai').textContent = chai + '%';
+            document.getElementById('breakdownChandan').textContent = chandan + '%';
+            
+            updateGeneratedCard(mitti, mogra, chai, chandan);
+        }
+
+        // Update generated card based on blend
+        function updateGeneratedCard(mitti, mogra, chai, chandan) {
+            const dominantScent = Math.max(mitti, mogra, chai, chandan);
+            const blend = { mitti: parseInt(mitti), mogra: parseInt(mogra), chai: parseInt(chai), chandan: parseInt(chandan) };
+            
+            let title = '"Blend Symphony"';
+            let subtitle = 'Your unique love scent';
+            let icon = 'ph-heart-half';
+            let description = 'A harmonious blend of all your favorite Indian romance notes.';
+            
+            if (blend.mitti > 50) {
+                title = '"Megh-Mitti"';
+                subtitle = 'Earthy monsoon magic';
+                icon = 'ph-cloud-rain';
+                description = 'The soul-stirring perfume of rain meeting ancient soil.';
+            } else if (blend.mogra > 50) {
+                title = '"Mogra Moonlight"';
+                subtitle = 'Jasmine dreams';
+                icon = 'ph-moon';
+                description = 'Intoxicating night-blooming jasmine under silver moonlight.';
+            } else if (blend.chai > 50) {
+                title = '"Chai Romance"';
+                subtitle = 'Spiced moments';
+                icon = 'ph-coffee';
+                description = 'Warmth of shared cups and cardamom-scented conversations.';
+            } else if (blend.chandan > 50) {
+                title = '"Sandalwood Bliss"';
+                subtitle = 'Sacred serenity';
+                icon = 'ph-sparkles';
+                description = 'The timeless, spiritual fragrance of ancient temple wood.';
+            } else if (blend.gulab > 50) {
+                title = '"Rose Reverie"';
+                subtitle = 'Royal love';
+                icon = 'ph-flower';
+                description = 'Deep red petals and golden saffron threads intertwined.';
+            }
+            
+            document.getElementById('generatedCardTitle').textContent = title;
+            document.getElementById('generatedCardSubtitle').textContent = subtitle;
+            document.getElementById('generatedCardIcon').className = `ph-duotone ${icon}`;
+            document.getElementById('generatedCardDesc').textContent = `"${description}"`;
+        }
+
+        // Alchemist presets
+        function setAlchemistPreset(preset) {
+            const presets = {
+                'monsoon': { mitti: 80, mogra: 30, chai: 20, chandan: 10 },
+                'wedding': { mitti: 10, mogra: 40, chai: 20, chandan: 80 },
+                'mist': { mitti: 60, mogra: 50, chai: 30, chandan: 20 }
+            };
+            
+            if (presets[preset]) {
+                document.getElementById('sliderMitti').value = presets[preset].mitti;
+                document.getElementById('sliderMogra').value = presets[preset].mogra;
+                document.getElementById('sliderChai').value = presets[preset].chai;
+                document.getElementById('sliderChandan').value = presets[preset].chandan;
+                updateAlchemist();
+            }
+        }
+
+        // Synthesize alchemist sound
+        function synthesizeAlchemistSound() {
+            const mitti = parseInt(document.getElementById('sliderMitti').value);
+            const mogra = parseInt(document.getElementById('sliderMogra').value);
+            
+            const baseFreq = 264;
+            const freq = baseFreq + (mogra - mitti) * 2;
+            
+            playSound(freq, 0.8, 'sine', 0.25);
+            setTimeout(() => playSound(freq * 1.5, 0.6, 'triangle', 0.2), 400);
+        }
+
+        // Copy scent to clipboard
+        function copyScentToClipboard() {
+            const title = document.getElementById('generatedCardTitle').textContent;
+            const subtitle = document.getElementById('generatedCardSubtitle').textContent;
+            const text = `${title} - ${subtitle}`;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Scent card copied! 🌸');
+                playSound(528, 0.3, 'sine', 0.2);
+            });
+        }
+
+        // Save scent memory
+        function saveScentMemory() {
+            alert('Scent pinned to your diary! 💕');
+            playSound(432, 0.5, 'sine', 0.2);
+        }
+
+        // Save diary entry
+        function saveDiaryEntry() {
+            const entry = document.getElementById('diaryEntry').value;
+            const scent = document.getElementById('scentSelect').value;
+            
+            if (!entry || !scent) {
+                alert('Please write a memory and select a scent!');
+                return;
+            }
+            
+            const wall = document.getElementById('diaryWall');
+            const entryCard = document.createElement('div');
+            entryCard.className = 'bg-white/80 backdrop-blur-md p-4 rounded-xl border border-[#e6ccb2]/40 shadow-md fade-in-card';
+            entryCard.innerHTML = `
+                <p class="text-xs text-[#b5835a] uppercase tracking-wide font-semibold mb-2">${scent.toUpperCase()}</p>
+                <p class="text-sm text-[#582f0e] leading-relaxed">${entry}</p>
+            `;
+            
+            wall.appendChild(entryCard);
+            document.getElementById('diaryEntry').value = '';
+            document.getElementById('scentSelect').value = '';
+            
+            playSound(432, 0.4, 'sine', 0.2);
+        }
+
+        // Particle canvas animation
+        function initParticleCanvas() {
+            const canvas = document.getElementById('scentCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            let particles = [];
+            const particleCount = 50;
+            
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedX = Math.random() * 1 - 0.5;
+                    this.speedY = Math.random() * 1 - 0.5;
+                    this.color = ['#d4a373', '#b5835a', '#e6ccb2', '#fed7aa'][Math.floor(Math.random() * 4)];
+                }
+                
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                }
+                
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+            
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            initMasonryGrid();
+            initParticleCanvas();
+            updateAlchemist();
+        });
+    </script>
+</body>
+</html>
